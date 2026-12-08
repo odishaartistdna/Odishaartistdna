@@ -66,11 +66,11 @@ input[type=color]{height:46px;padding:3px}input[type=checkbox]{width:20px;height
 </div>
 <div id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
 <script>
 /* ===== 1. PASTE YOUR SUPABASE DETAILS HERE ===== */
-const SUPABASE_URL='PASTE_PROJECT_URL';
-const SUPABASE_KEY='PASTE_ANON_PUBLIC_KEY';
+const SUPABASE_URL='https://nrsimtkgieldkbnkanil.supabase.co';
+const SUPABASE_KEY='sb_publishable_Df5J1k-mMk9Kv6c5ZwMJOQ_YC16yOuy';
 /* =============================================== */
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -80,7 +80,7 @@ const DEF={site:{name:'Odisha Artist DNA',t1:'ଜୟ ଜଗନ୍ନାଥ 🙏'
  order:['videos','posts','follow'],hide:[]};
 const PRE={'Saffron Gold':['#ffc83d','#ff8a00','#c1121f','#0a0205'],'Royal Blue':['#ffd86b','#3b82f6','#1e3a8a','#030816'],'Emerald':['#ffd86b','#10b981','#065f46','#02100a'],'Rose':['#ffd1dc','#ec4899','#9d174d','#12040b']};
 const NAMES={videos:'Videos',posts:'Posts',follow:'Follow Us'};
-const ready=!/PASTE_/.test(SUPABASE_URL+SUPABASE_KEY);
+const ready=true;
 const sb=ready?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 let cfg=JSON.parse(JSON.stringify(DEF)),videos=[],posts=[],tab='create',pend='';
 const safe=u=>/^https:\/\//.test(u||'')?u:'';
@@ -90,7 +90,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTi
 const fail=(e,m)=>{console.error(e);toast(m||('Error: '+(e&&e.message||e)));return false};
 
 async function login(){
- if(!ready){$('#lerr').textContent='First paste your Supabase URL and key at the top of this file.';return}
+ if(!ready){$('#lerr').textContent='Supabase is not configured.';return}
  $('#go').disabled=true;
  const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
  $('#go').disabled=false;
