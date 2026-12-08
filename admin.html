@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin · Odisha Artist DNA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0205;--gold:#ffc83d;--saf:#ff8a00;--red:#c1121f;--txt:#f8ead0;--mut:#d9bd8f;--line:rgba(255,200,61,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Poppins,system-ui,sans-serif;color:var(--txt);background:var(--bg);padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.aurora{position:fixed;inset:-25%;z-index:-3;filter:blur(50px);background:radial-gradient(38% 34% at 18% 18%,rgba(255,138,0,.45),transparent 70%),radial-gradient(34% 40% at 82% 28%,rgba(193,18,31,.5),transparent 70%),radial-gradient(44% 38% at 50% 92%,rgba(255,200,61,.25),transparent 70%)}
+.grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pat{height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 12px,#000 12px 15px,var(--gold) 15px 27px,#000 27px 30px);box-shadow:0 0 18px rgba(255,160,40,.6)}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 60px}
+h1,h3{font-family:Cinzel,serif;margin:0}
+.brand{font-size:22px;letter-spacing:2px;background:linear-gradient(180deg,#fff3c4,var(--gold),var(--saf));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top{position:sticky;top:env(safe-area-inset-top,0);z-index:5;display:flex;align-items:center;gap:12px;margin:12px 0;padding:10px 16px;border-radius:50px;background:rgba(20,6,10,.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.top .sp{flex:1}.top small{color:var(--mut)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 16px;border-radius:50px;border:1px solid var(--line);background:rgba(255,200,61,.06);color:var(--txt);font:500 13px Poppins,sans-serif;cursor:pointer}
+.tab.on{background:linear-gradient(135deg,#ffe08a,var(--gold),var(--saf));color:#2a0a0f;border-color:transparent;box-shadow:0 0 22px var(--saf)}
+.card{border-radius:20px;padding:20px;margin-top:14px;background:linear-gradient(160deg,rgba(255,220,140,.12),rgba(255,120,30,.04) 60%,rgba(0,0,0,.2));border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+.card h3{color:#ffd36b;font-size:19px;margin-bottom:6px}
+.lbl{display:block;margin:14px 0 4px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--mut)}
+input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:var(--txt);font:15px Poppins,sans-serif}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,200,61,.18)}
+input[type=color]{height:46px;padding:3px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:12px}
+.btn{display:inline-block;margin-top:16px;padding:12px 26px;border-radius:50px;border:0;font:600 14px Poppins,sans-serif;letter-spacing:1px;cursor:pointer;color:#2a0a0f;background:linear-gradient(135deg,#ffe08a,var(--gold) 45%,var(--saf));box-shadow:0 0 26px rgba(255,138,0,.5),inset 0 1px 0 rgba(255,255,255,.6);transition:.3s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.5}
+.btn.o{background:rgba(255,200,61,.06);color:var(--gold);border:1px solid var(--gold);box-shadow:none}
+.btn.sm{margin:0;padding:8px 13px;font-size:12px}
+.x{background:var(--red);color:#fff;border:0;border-radius:10px;padding:8px 12px;cursor:pointer;font:12px Poppins}
+.item{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;margin-top:10px;background:rgba(0,0,0,.28)}
+.item img{width:84px;height:52px;object-fit:cover;border-radius:8px;flex:none;background:#000}.item .t{flex:1;min-width:0}
+.pv{width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-top:10px;border:1px solid var(--line);display:none}
+.row{display:flex;flex-wrap:wrap;gap:8px}.msg{text-align:center;color:var(--mut);padding:30px}small.n{display:block;margin-top:10px;color:var(--mut)}
+#login{max-width:420px;margin:12vh auto 0;padding:0 16px;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0));transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:20;padding:12px 22px;border-radius:50px;background:rgba(20,6,10,.95);border:1px solid var(--gold);font-size:14px;transition:.3s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="aurora"></div><div class="grain"></div>
+<div class="pat"></div>
+
+<div id="login">
+ <h1 class="brand" style="font-size:28px;margin-bottom:6px">Odisha Artist DNA</h1>
+ <p style="color:var(--mut);letter-spacing:2px;font-size:12px;text-transform:uppercase;margin:0 0 20px">Admin Panel</p>
+ <div class="card" style="text-align:left">
+  <label class="lbl" style="margin-top:0">Email</label><input id="em" type="email" autocomplete="username">
+  <label class="lbl">Password</label><input id="pw" type="password" autocomplete="current-password">
+  <button class="btn" id="go" style="width:100%">Login</button>
+  <small class="n" id="lerr"></small>
+ </div>
+</div>
+
+<div id="app" class="wrap" hidden>
+ <div class="top"><span class="brand">Admin</span><span class="sp"></span><small id="who"></small><button class="btn o sm" id="out">Logout</button></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="body"></div>
+</div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== 1. PASTE YOUR SUPABASE DETAILS HERE ===== */
+const SUPABASE_URL='PASTE_PROJECT_URL';
+const SUPABASE_KEY='PASTE_ANON_PUBLIC_KEY';
+/* =============================================== */
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const DEF={site:{name:'Odisha Artist DNA',t1:'ଜୟ ଜଗନ୍ନାଥ 🙏',t2:"Odisha's Culture, Our Pride",t3:'Music, dance and culture of Odisha – all in one place',t4:'ଓଡ଼ିଶାର ସଂସ୍କୃତି, ଆମର ଗର୍ବ',hv:'Our Videos',hp:'Latest Posts',hf:'Follow Us',hero:'',logo:''},
+ theme:{gold:'#ffc83d',saf:'#ff8a00',red:'#c1121f',bg:'#0a0205',aurora:true,embers:true,grain:true},
+ links:{yt:'https://www.youtube.com/@odishaartistdna',ig:'https://www.instagram.com/odishaartistdna/',fb:'https://www.facebook.com/share/1MqcMbZj3E/'},
+ order:['videos','posts','follow'],hide:[]};
+const PRE={'Saffron Gold':['#ffc83d','#ff8a00','#c1121f','#0a0205'],'Royal Blue':['#ffd86b','#3b82f6','#1e3a8a','#030816'],'Emerald':['#ffd86b','#10b981','#065f46','#02100a'],'Rose':['#ffd1dc','#ec4899','#9d174d','#12040b']};
+const NAMES={videos:'Videos',posts:'Posts',follow:'Follow Us'};
+const ready=!/PASTE_/.test(SUPABASE_URL+SUPABASE_KEY);
+const sb=ready?supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let cfg=JSON.parse(JSON.stringify(DEF)),videos=[],posts=[],tab='create',pend='';
+const safe=u=>/^https:\/\//.test(u||'')?u:'';
+const ytId=u=>{const m=String(u).match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);return m?m[1]:null};
+const mv=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+function toast(m){const t=$('#toast');t.textContent=m;t.className='show';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',3000)}
+const fail=(e,m)=>{console.error(e);toast(m||('Error: '+(e&&e.message||e)));return false};
+
+async function login(){
+ if(!ready){$('#lerr').textContent='First paste your Supabase URL and key at the top of this file.';return}
+ $('#go').disabled=true;
+ const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+ $('#go').disabled=false;
+ if(error){$('#lerr').textContent=error.message;return}
+ start();
+}
+async function start(){
+ const {data}=await sb.auth.getSession();if(!data.session)return;
+ $('#login').hidden=true;$('#app').hidden=false;$('#who').textContent=data.session.user.email;
+ await load();draw();
+}
+async function load(){
+ const [v,p,s]=await Promise.all([sb.from('videos').select('*').order('created_at',{ascending:false}),sb.from('posts').select('*').order('created_at',{ascending:false}),sb.from('settings').select('value').eq('key','site').maybeSingle()]);
+ if(v.error||p.error||s.error)return fail(v.error||p.error||s.error,'Could not load. Did you run setup.sql?');
+ videos=v.data;posts=p.data;
+ if(s.data&&s.data.value){const x=s.data.value;cfg={site:{...DEF.site,...x.site},theme:{...DEF.theme,...x.theme},links:{...DEF.links,...x.links},order:x.order||DEF.order,hide:x.hide||[]}}
+}
+let sv;
+function saveCfg(){clearTimeout(sv);sv=setTimeout(async()=>{const {error}=await sb.from('settings').upsert({key:'site',value:cfg});error?fail(error):toast('Saved ✓')},400)}
+async function upload(file){
+ toast('Uploading…');
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,''),path=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const {error}=await sb.storage.from('thumbs').upload(path,file,{contentType:file.type,cacheControl:'31536000'});
+ if(error){fail(error);return ''}
+ toast('Uploaded ✓');return sb.storage.from('thumbs').getPublicUrl(path).data.publicUrl;
+}
+
+const lbl=t=>el('label','lbl',t);
+const card=h=>{const c=el('div','card');if(h)c.append(el('h3','',h));return c};
+const btn=(t,fn,cls)=>{const b=el('button','btn '+(cls||''),t);b.onclick=fn;return b};
+const inp=(v,ph,fn,ta)=>{const i=el(ta?'textarea':'input');i.value=v||'';i.placeholder=ph||'';if(ta)i.rows=4;if(fn)i.onchange=()=>fn(i.value.trim());return i};
+const pick=fn=>{const f=el('input');f.type='file';f.accept='image/*';f.onchange=async()=>{if(f.files[0]){const u=await upload(f.files[0]);if(u)fn(u)}};return f};
+function del2(b,fn){let on=false;b.onclick=()=>{if(on){fn();return}on=true;b.textContent='Tap again';setTimeout(()=>{on=false;b.textContent='Delete'},3000)}}
+const thumb=v=>v.thumb||(ytId(v.url)?'https://i.ytimg.com/vi/'+ytId(v.url)+'/mqdefault.jpg':'');
+
+function draw(){
+ const tb=$('#tabs');tb.replaceChildren();
+ [['create','✦ Create'],['videos','🎬 Videos'],['posts','📝 Posts'],['links','🔗 Links'],['design','🎨 Design'],['text','✍ Text']].forEach(([k,n])=>{const b=el('button','tab'+(tab===k?' on':''),n);b.onclick=()=>{tab=k;draw()};tb.append(b)});
+ const B=$('#body');B.replaceChildren();let c;
+ if(tab==='create'){
+  c=card('Create post');const t=inp('','Video title'),u=inp('','Video link (https://…)'),pv=el('img','pv');if(pend){pv.src=pend;pv.style.display='block'}
+  c.append(lbl('Title'),t,lbl('Thumbnail'),pick(x=>{pend=x;pv.src=x;pv.style.display='block'}),pv,lbl('Video link'),u,el('small','n','No thumbnail? The YouTube thumbnail is used automatically.'));
+  c.append(btn('Create & publish',async e=>{const b=e.target;if(!t.value.trim())return toast('Enter a title');if(!safe(u.value.trim()))return toast('Link must start with https://');b.disabled=true;
+   const {data,error}=await sb.from('videos').insert({title:t.value.trim(),url:u.value.trim(),thumb:pend||null}).select().single();b.disabled=false;
+   if(error)return fail(error);videos.unshift(data);pend='';toast('Published ✓');draw()}));B.append(c)}
+ if(tab==='videos'){c=card('Videos ('+videos.length+')');if(!videos.length)c.append(el('small','n','No videos yet.'));
+  videos.forEach((v,i)=>{const r=el('div','item'),th=thumb(v);if(th){const im=el('img');im.src=th;r.append(im)}
+   const m=el('div','t');m.append(inp(v.title,'Title',async x=>{if(!x)return;const {error}=await sb.from('videos').update({title:x}).eq('id',v.id);error?fail(error):(v.title=x,toast('Saved ✓'))}));
+   const d=el('button','x','Delete');del2(d,async()=>{const {error}=await sb.from('videos').delete().eq('id',v.id);if(error)return fail(error);videos.splice(i,1);toast('Deleted');draw()});r.append(m,d);c.append(r)});B.append(c)}
+ if(tab==='posts'){c=card('New post');const t=inp('','Title'),b=inp('','Post text',null,1);
+  c.append(t,b,btn('Publish post',async()=>{if(!t.value.trim())return toast('Enter a title');const {data,error}=await sb.from('posts').insert({title:t.value.trim(),body:b.value.trim()}).select().single();if(error)return fail(error);posts.unshift(data);toast('Published ✓');draw()}));B.append(c);
+  c=card('Posts ('+posts.length+')');posts.forEach((p,i)=>{const r=el('div','item'),m=el('div','t');m.append(inp(p.title,'Title',async x=>{if(!x)return;const {error}=await sb.from('posts').update({title:x}).eq('id',p.id);error?fail(error):(p.title=x,toast('Saved ✓'))}));
+   const d=el('button','x','Delete');del2(d,async()=>{const {error}=await sb.from('posts').delete().eq('id',p.id);if(error)return fail(error);posts.splice(i,1);toast('Deleted');draw()});r.append(m,d);c.append(r)});B.append(c)}
+ if(tab==='links'){c=card('Social links');[['yt','YouTube'],['ig','Instagram'],['fb','Facebook']].forEach(([k,n])=>c.append(lbl(n),inp(cfg.links[k],'https://…',x=>{if(x&&!safe(x))return toast('Must start with https://');cfg.links[k]=x;saveCfg()})));B.append(c)}
+ if(tab==='design'){const T=cfg.theme;c=card('Colour theme');const pr=el('div','row');
+  Object.keys(PRE).forEach(n=>pr.append(btn(n,()=>{[T.gold,T.saf,T.red,T.bg]=PRE[n];saveCfg();draw()},'o sm')));c.append(pr);
+  [['gold','Accent'],['saf','Glow'],['red','Deep'],['bg','Background']].forEach(([k,n])=>{const i=el('input');i.type='color';i.value=T[k];i.onchange=()=>{T[k]=i.value;saveCfg()};c.append(lbl(n),i)});
+  [['aurora','Glowing background'],['embers','Floating embers'],['grain','Film grain']].forEach(([k,n])=>{const l=el('label','chk');const i=el('input');i.type='checkbox';i.checked=!!T[k];i.onchange=()=>{T[k]=i.checked;saveCfg()};l.append(i,n);c.append(l)});B.append(c);
+  c=card('Sections — order & visibility');cfg.order.forEach((k,i)=>{const r=el('div','item');const l=el('label','chk');l.style.cssText='flex:1;margin:0';const ck=el('input');ck.type='checkbox';ck.checked=!cfg.hide.includes(k);ck.onchange=()=>{cfg.hide=ck.checked?cfg.hide.filter(x=>x!==k):cfg.hide.concat(k);saveCfg()};l.append(ck,NAMES[k]);
+   r.append(l,btn('↑',()=>{mv(cfg.order,i,-1);saveCfg();draw()},'o sm'),btn('↓',()=>{mv(cfg.order,i,1);saveCfg();draw()},'o sm'));c.append(r)});B.append(c);
+  c=card('Images');[['hero','Top banner image'],['logo','Logo']].forEach(([k,n])=>{c.append(lbl(n));if(cfg.site[k]){const im=el('img','pv');im.src=cfg.site[k];im.style.display='block';c.append(im)}c.append(pick(u=>{cfg.site[k]=u;saveCfg();draw()}));if(cfg.site[k])c.append(btn('Reset to original',()=>{cfg.site[k]='';saveCfg();draw()},'o sm'))});B.append(c)}
+ if(tab==='text'){c=card('Website text');[['name','Site name'],['t1','Blessing line'],['t2','Main tagline'],['t3','Sub line'],['t4','Odia line'],['hv','Videos heading'],['hp','Posts heading'],['hf','Follow heading']].forEach(([k,n])=>c.append(lbl(n),inp(cfg.site[k],n,x=>{cfg.site[k]=x||cfg.site[k];saveCfg()})));B.append(c)}
+}
+$('#go').onclick=login;$('#pw').onkeydown=e=>{if(e.key==='Enter')login()};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+if(ready)start();
+</script>
+</body>
+</html>
