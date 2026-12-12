@@ -1,5 +1,4 @@
-
 User-agent: *
 Allow: /
 
-Sitemap: https://odishaartistdna.github.io/Odishaartistdna/sitemap.xml
+Sitemap: https://odishaartistdna.github.io/sitemap.xml
